@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oakline Studio — Architecture Shaped by Landscape</title>
+    <meta name="description" content="Oakline Studio is a contemporary sustainable architecture practice shaping timber, stone, and passive-solar buildings in dialogue with the landscape.">
+    <meta name="theme-color" content="#F7F4EF">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Oakline Studio — Architecture Shaped by Landscape">
+    <meta property="og:description" content="Premium sustainable residential, commercial, and cultural architecture crafted for climate and place.">
+    <meta property="og:image" content="assets/images/hero-1.jpg">
+
+    <!-- Google Fonts: Barlow Semi Condensed + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+    <!-- Tailwind CSS + Design System Tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        offwhite: '#F7F4EF',
+                        sand: '#D9CBB8',
+                        taupe: '#B8A590',
+                        ink: '#0E0E0E',
+                        ochre: '#B9793A',
+                    },
+                    fontFamily: {
+                        display: ['"Barlow Semi Condensed"', 'sans-serif'],
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        card: '32px',
+                        panel: '40px',
+                    },
+                    maxWidth: {
+                        studio: '1280px',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <script defer src="assets/js/main.js"></script>
+</head>
+<body class="bg-offwhite font-sans text-ink antialiased selection:bg-ochre selection:text-offwhite">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header id="site-navbar" class="site-nav fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out">
+        <div class="mx-auto flex max-w-studio items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10">
+            <!-- Inline SVG Brand Logo -->
+            <a href="#hero" class="group inline-flex items-center gap-3 rounded-full bg-offwhite/85 px-3.5 py-1.5 backdrop-blur-md transition hover:bg-offwhite" aria-label="Oakline Studio home">
+                <svg class="h-8 w-8 text-ink" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="currentColor" stroke-width="1.75"/>
+                    <path d="M9.5 26.5L18 9.5L26.5 26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13 21.5H23" stroke="#B9793A" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="font-display text-lg font-bold uppercase tracking-tight text-ink">Oakline</span>
+            </a>
+
+            <!-- Desktop Anchor Links -->
+            <nav class="hidden items-center gap-1 rounded-full border border-white/40 bg-offwhite/80 px-3 py-1.5 backdrop-blur-xl md:flex" aria-label="Primary navigation">
+                <a href="#about" class="rounded-full px-4 py-2 text-sm font-medium text-ink/85 transition hover:bg-ink/5 hover:text-ink">About</a>
+                <a href="#services" class="rounded-full px-4 py-2 text-sm font-medium text-ink/85 transition hover:bg-ink/5 hover:text-ink">Services</a>
+                <a href="#projects" class="rounded-full px-4 py-2 text-sm font-medium text-ink/85 transition hover:bg-ink/5 hover:text-ink">Projects</a>
+                <a href="#research" class="rounded-full px-4 py-2 text-sm font-medium text-ink/85 transition hover:bg-ink/5 hover:text-ink">Research</a>
+                <a href="#team" class="rounded-full px-4 py-2 text-sm font-medium text-ink/85 transition hover:bg-ink/5 hover:text-ink">Team</a>
+            </nav>
+
+            <!-- Desktop CTA & Mobile Hamburger -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="nav-cta-btn hidden rounded-full border border-ink/30 bg-offwhite/85 px-5 py-2.5 text-sm font-semibold text-ink backdrop-blur-md transition duration-300 hover:border-ink hover:bg-ink hover:text-offwhite sm:inline-flex">
+                    Contact Us
+                </a>
+
+                <button
+                    type="button"
+                    id="mobile-menu-btn"
+                    class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 bg-offwhite/85 text-ink backdrop-blur-md md:hidden"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu-drawer"
+                >
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu-drawer" class="mx-4 mt-2 hidden rounded-[28px] border border-white/40 bg-offwhite/95 p-5 shadow-2xl backdrop-blur-xl md:hidden" role="dialog" aria-label="Mobile menu">
+            <div class="flex flex-col gap-1">
+                <a href="#about" class="rounded-2xl px-4 py-3 text-base font-medium text-ink hover:bg-sand/40">About</a>
+                <a href="#services" class="rounded-2xl px-4 py-3 text-base font-medium text-ink hover:bg-sand/40">Services</a>
+                <a href="#projects" class="rounded-2xl px-4 py-3 text-base font-medium text-ink hover:bg-sand/40">Projects</a>
+                <a href="#research" class="rounded-2xl px-4 py-3 text-base font-medium text-ink hover:bg-sand/40">Research</a>
+                <a href="#team" class="rounded-2xl px-4 py-3 text-base font-medium text-ink hover:bg-sand/40">Team</a>
+                <a href="#contact" class="mt-2 inline-flex justify-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-offwhite">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- ================================================================
+             HERO SLIDER (3 Slides · Auto 6s · Ken Burns · Progress + Controls)
+             ================================================================ -->
+        <section id="hero" class="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden pt-24 pb-6 sm:pt-28 sm:pb-8" aria-roledescription="carousel" aria-label="Featured sustainable architecture highlights">
+            <!-- Background Media Layers -->
+            <div class="pointer-events-none absolute inset-0 z-0">
+                <!-- BG Slide 1: High-res still with Ken Burns slow zoom -->
+                <div data-hero-bg="0" class="hero-bg-layer is-active absolute inset-0">
+                    <img
+                        src="assets/images/hero-1.jpg"
+                        alt="Modern A-frame timber and glass residence set in an arid desert landscape at golden hour"
+                        width="1024"
+                        height="578"
+                        fetchpriority="high"
+                        class="ken-burns-media h-full w-full object-cover"
+                    >
+                    <!-- Soft off-white morning scrim top-left for dark display contrast + bottom dark scrim for controls -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-offwhite/85 via-offwhite/25 to-ink/35"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent"></div>
+                </div>
+
+                <!-- BG Slide 2: Cedar roof & glass detail -->
+                <div data-hero-bg="1" class="hero-bg-layer absolute inset-0">
+                    <img
+                        src="assets/images/hero-2.jpg"
+                        alt="Cedar-clad A-frame roof eaves and double-height glazing in soft morning mist"
+                        width="1024"
+                        height="578"
+                        class="ken-burns-media h-full w-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/20 to-ink/40"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent"></div>
+                </div>
+
+                <!-- BG Slide 3: Forest hillside timber & concrete home -->
+                <div data-hero-bg="2" class="hero-bg-layer absolute inset-0">
+                    <img
+                        src="assets/images/hero-3.jpg"
+                        alt="Minimalist concrete and timber residence nestled into a forested slope at dusk"
+                        width="1024"
+                        height="578"
+                        class="ken-burns-media h-full w-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/25"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent"></div>
+                </div>
+
+                <!-- BG Slide 4: Rammed Earth & Reclaimed Timber Detail -->
+                <div data-hero-bg="3" class="hero-bg-layer absolute inset-0">
+                    <img
+                        src="assets/images/sustain-1.jpg"
+                        alt="Exposed rammed earth wall paired with structural reclaimed timber rafters and solar array"
+                        width="1024"
+                        height="771"
+                        class="ken-burns-media h-full w-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/25"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent"></div>
+                </div>
+
+                <!-- BG Slide 5: Aerial Sunrise Timber Eco-Village -->
+                <div data-hero-bg="4" class="hero-bg-layer absolute inset-0">
+                    <img
+                        src="assets/images/cta.jpg"
+                        alt="Aerial sunrise panorama of low-impact timber eco-village nestled among pine forest"
+                        width="1024"
+                        height="578"
+                        class="ken-burns-media h-full w-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 to-ink/25"></div>
+                    <div class="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent"></div>
+                </div>
+            </div>
+
+            <!-- Foreground Slides Stage -->
+            <div class="relative z-10 mx-auto grid w-full max-w-studio flex-1 items-center px-5 py-6 sm:px-8 lg:px-10">
+                <!-- SLIDE 1 -->
+                <div data-hero-slide="0" class="hero-slide-content is-active col-start-1 row-start-1 grid w-full grid-cols-1 items-end gap-8 lg:grid-cols-12" aria-hidden="false">
+                    <div class="lg:col-span-7">
+                        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-ink/75">
+                            Oakline Studio · Architecture shaped by landscape
+                        </p>
+                        <h1 class="font-display-tight text-5xl font-bold text-ink sm:text-7xl lg:text-[5.5rem]">
+                            <span class="stagger-line">Your vision</span>
+                            <span class="stagger-line">of sustainable</span>
+                            <span class="stagger-line">living</span>
+                        </h1>
+
+                        <div class="mt-7 flex flex-wrap items-center gap-4">
+                            <a href="#projects" class="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-offwhite transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-ochre">
+                                <span>Let's Explore</span>
+                                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            </a>
+
+                            <!-- Frosted Glass 50+ Specialists Card with Avatar Stack -->
+                            <div class="flex items-center gap-4 rounded-[28px] border border-white/30 bg-[#c9b8a6]/50 px-5 py-3 shadow-xl backdrop-blur-xl">
+                                <div class="flex -space-x-2.5">
+                                    <img src="assets/images/team-01.jpg" alt="Studio architect Clara Lind" width="36" height="36" class="h-9 w-9 rounded-full border-2 border-offwhite object-cover object-top">
+                                    <img src="assets/images/team-02.jpg" alt="Design director Henrik Voss" width="36" height="36" class="h-9 w-9 rounded-full border-2 border-offwhite object-cover object-top">
+                                    <img src="assets/images/team-03.jpg" alt="Sustainability lead Maya Patel" width="36" height="36" class="h-9 w-9 rounded-full border-2 border-offwhite object-cover object-top">
+                                    <img src="assets/images/team-04.jpg" alt="Interior lead Mateo Reyes" width="36" height="36" class="h-9 w-9 rounded-full border-2 border-offwhite object-cover object-top">
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold leading-tight text-ink">50+ specialists</p>
+                                    <p class="text-xs text-ink/75">Architects &amp; structural leads</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Right Frosted Info Card -->
+                    <div class="lg:col-span-4 lg:col-start-9">
+                        <div class="rounded-[28px] border border-white/30 bg-[#c9b8a6]/50 p-5 text-ink shadow-xl backdrop-blur-xl sm:p-6">
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink/75">Site-First Design</p>
+                            <p class="mt-2 text-sm leading-relaxed text-ink/90">
+                                Climate-tuned timber structures engineered to capture winter sun, shed summer heat, and weather naturally in arid and alpine terrain.
+                            </p>
+                            <a href="#about" class="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-ochre">
+                                <span>Learn more</span>
+                                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: White Panel + Video Thumbnail + Bottom-Left Glass Card -->
+                <div data-hero-slide="1" class="hero-slide-content col-start-1 row-start-1 grid w-full grid-cols-1 items-end gap-6 lg:grid-cols-12" aria-hidden="true">
+                    <div class="lg:col-span-7">
+                        <div class="hero-white-panel rounded-[32px] bg-offwhite p-6 text-ink shadow-2xl sm:rounded-[40px] sm:p-8 lg:p-10">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <h2 class="font-display-tight text-4xl font-bold text-ink sm:text-5xl">
+                                        Energy efficiency
+                                    </h2>
+                                    <a href="#contact" class="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-offwhite transition hover:bg-ochre">
+                                        Contact Us
+                                    </a>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="hero-panel-back"
+                                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition hover:border-ink hover:bg-ink hover:text-offwhite"
+                                    aria-label="Back to overview slide"
+                                >
+                                    ←
+                                </button>
+                            </div>
+
+                            <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink/80 sm:text-base">
+                                High-R airtight timber envelopes, triple low-E glazing, and passive solar orientation cut annual heating and cooling demand by more than half.
+                            </p>
+
+                            <div class="mt-5 grid items-center gap-5 sm:grid-cols-12">
+                                <!-- Rounded Interior Preview Card -->
+                                <button
+                                    type="button"
+                                    data-open-lightbox
+                                    class="group relative overflow-hidden rounded-[28px] sm:col-span-6"
+                                    aria-label="Inspect passive interior daylight view"
+                                >
+                                    <img
+                                        src="assets/images/thumb-bedroom.jpg"
+                                        alt="Minimal sunlit interior bedroom with linen bedding and oak details"
+                                        width="1024"
+                                        height="682"
+                                        class="aspect-[16/10] w-full object-cover transition duration-500 ease-out group-hover:scale-105"
+                                    >
+                                    <span class="absolute inset-0 bg-ink/15 transition group-hover:bg-ink/25"></span>
+                                    <span class="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-offwhite text-base font-semibold text-ink shadow-xl transition duration-300 group-hover:scale-110" aria-hidden="true">
+                                        ↗
+                                    </span>
+                                </button>
+
+                                <!-- Tags Stack -->
+                                <div class="flex flex-wrap gap-2 sm:col-span-6">
+                                    <span class="rounded-full border border-ink/15 bg-sand/45 px-4 py-1.5 text-xs font-medium text-ink">Luxury Homes</span>
+                                    <span class="rounded-full border border-ink/15 bg-sand/45 px-4 py-1.5 text-xs font-medium text-ink">Sustainable Living</span>
+                                    <span class="rounded-full border border-ink/15 bg-sand/45 px-4 py-1.5 text-xs font-medium text-ink">Modern Architecture</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sustainable Materials Glass Card -->
+                    <div class="lg:col-span-5 lg:col-start-8">
+                        <div class="flex flex-col gap-4 rounded-[28px] border border-white/30 bg-[#c9b8a6]/50 p-4 text-ink shadow-xl backdrop-blur-xl sm:flex-row sm:items-center sm:p-5">
+                            <img
+                                src="assets/images/thumb-chair.jpg"
+                                alt="Handcrafted solid oak and woven cord chair in soft studio daylight"
+                                width="1024"
+                                height="1024"
+                                class="h-24 w-full shrink-0 rounded-[20px] object-cover sm:w-28"
+                            >
+                            <div class="flex-1">
+                                <h3 class="text-base font-semibold text-ink">Sustainable Materials</h3>
+                                <p class="mt-1 text-xs leading-relaxed text-ink/85">
+                                    FSC kiln-dried cedar, rammed earth thermal mass, and lime plaster interiors.
+                                </p>
+                            </div>
+                            <a
+                                href="#research"
+                                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-offwhite transition duration-300 hover:-translate-y-0.5 hover:bg-ochre"
+                                aria-label="Read about our sustainable materials research"
+                            >
+                                ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div data-hero-slide="2" class="hero-slide-content col-start-1 row-start-1 grid w-full grid-cols-1 items-end gap-8 lg:grid-cols-12" aria-hidden="true">
+                    <div class="lg:col-span-7">
+                        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-sand">
+                            Topography &amp; Light
+                        </p>
+                        <h2 class="font-display-tight text-5xl font-bold text-offwhite sm:text-7xl lg:text-[5.5rem]">
+                            <span class="stagger-line">Designed</span>
+                            <span class="stagger-line">for the</span>
+                            <span class="stagger-line">landscape</span>
+                        </h2>
+                        <div class="mt-7 flex flex-wrap items-center gap-4">
+                            <a href="#projects" class="group inline-flex items-center gap-3 rounded-full bg-offwhite px-7 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-sand">
+                                <span>Explore Projects</span>
+                                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            </a>
+                            <a href="#process" class="rounded-full border border-white/40 bg-ink/35 px-6 py-3.5 text-sm font-semibold text-offwhite backdrop-blur-md transition hover:bg-offwhite hover:text-ink">
+                                Our Studio Process
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 lg:col-start-9">
+                        <div class="rounded-[28px] border border-white/30 bg-[#c9b8a6]/50 p-5 text-ink shadow-xl backdrop-blur-xl sm:p-6">
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink/75">Cantilevered Clarity</p>
+                            <p class="mt-2 text-sm leading-relaxed text-ink/90">
+                                Every foundation traces natural bedrock contours so surrounding watersheds and native tree canopies remain undisturbed.
+                            </p>
+                            <a href="#services" class="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-ochre">
+                                <span>View Services</span>
+                                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: Carbon-Negative Materials Atelier -->
+                <div data-hero-slide="3" class="hero-slide-content col-start-1 row-start-1 grid w-full grid-cols-1 items-end gap-8 lg:grid-cols-12" aria-hidden="true">
+                    <div class="lg:col-span-7">
+                        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-sand">Material Atelier</p>
+                        <h2 class="font-display-tight text-5xl font-bold text-offwhite sm:text-7xl lg:text-[5.5rem]">
+                            <span class="stagger-line">Carbon-negative</span>
+                            <span class="stagger-line">tectonic</span>
+                            <span class="stagger-line">craft</span>
+                        </h2>
+                        <div class="mt-7 flex flex-wrap items-center gap-4">
+                            <a href="#research" class="group inline-flex items-center gap-3 rounded-full bg-offwhite px-7 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-sand">
+                                <span>Explore Material Lab</span>
+                                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 lg:col-start-8">
+                        <div class="rounded-[28px] border border-white/30 bg-[#c9b8a6]/55 p-6 text-ink shadow-xl backdrop-blur-xl">
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink/75">Embodied Carbon Benchmark</p>
+                            <div class="mt-4 grid grid-cols-3 gap-3 border-t border-ink/15 pt-4">
+                                <div>
+                                    <p class="font-display-tight text-3xl font-bold text-ink">-52%</p>
+                                    <p class="text-[11px] text-ink/80">Carbon Cut</p>
+                                </div>
+                                <div>
+                                    <p class="font-display-tight text-3xl font-bold text-ink">84%</p>
+                                    <p class="text-[11px] text-ink/80">Bio-Based</p>
+                                </div>
+                                <div>
+                                    <p class="font-display-tight text-3xl font-bold text-ink">A+</p>
+                                    <p class="text-[11px] text-ink/80">Air Quality</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Regenerative Communities -->
+                <div data-hero-slide="4" class="hero-slide-content col-start-1 row-start-1 grid w-full grid-cols-1 items-end gap-8 lg:grid-cols-12" aria-hidden="true">
+                    <div class="lg:col-span-7">
+                        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-sand">Masterplanning</p>
+                        <h2 class="font-display-tight text-5xl font-bold text-offwhite sm:text-7xl lg:text-[5.5rem]">
+                            <span class="stagger-line">Regenerative</span>
+                            <span class="stagger-line">shared</span>
+                            <span class="stagger-line">habitats</span>
+                        </h2>
+                        <div class="mt-7 flex flex-wrap items-center gap-4">
+                            <a href="#contact" class="group inline-flex items-center gap-3 rounded-full bg-offwhite px-7 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-sand">
+                                <span>Commission a District</span>
+                                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 lg:col-start-9">
+                        <div class="rounded-[28px] border border-white/30 bg-[#c9b8a6]/55 p-5 text-ink shadow-xl backdrop-blur-xl sm:p-6">
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-ink/75">Watershed &amp; Microgrid</p>
+                            <p class="mt-2 text-sm leading-relaxed text-ink/90">
+                                Multi-cabin timber clusters sharing geothermal loops, rain-fed streams, and walkable boardwalks.
+                            </p>
+                            <a href="#team" class="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-ink transition hover:text-ochre">
+                                <span>Meet our partners</span>
+                                <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Hero Screen Switcher (No Auto-Run / No Player Timer) -->
+            <div class="relative z-20 mx-auto flex w-full max-w-studio flex-wrap items-center justify-between gap-4 px-5 pt-2 sm:px-8 lg:px-10">
+                <div class="flex flex-wrap items-center gap-1 rounded-full border border-white/25 bg-ink/55 p-1.5 backdrop-blur-md" role="tablist" aria-label="Hero showcase screens">
+                    <button type="button" data-hero-tab="0" role="tab" aria-selected="true" class="rounded-full bg-offwhite px-3.5 py-1.5 text-xs font-semibold text-ink shadow-sm transition duration-300">01 Vision</button>
+                    <button type="button" data-hero-tab="1" role="tab" aria-selected="false" class="rounded-full px-3.5 py-1.5 text-xs font-medium text-offwhite/85 transition duration-300 hover:bg-white/15 hover:text-offwhite">02 Energy</button>
+                    <button type="button" data-hero-tab="2" role="tab" aria-selected="false" class="rounded-full px-3.5 py-1.5 text-xs font-medium text-offwhite/85 transition duration-300 hover:bg-white/15 hover:text-offwhite">03 Landscape</button>
+                    <button type="button" data-hero-tab="3" role="tab" aria-selected="false" class="rounded-full px-3.5 py-1.5 text-xs font-medium text-offwhite/85 transition duration-300 hover:bg-white/15 hover:text-offwhite">04 Material</button>
+                    <button type="button" data-hero-tab="4" role="tab" aria-selected="false" class="rounded-full px-3.5 py-1.5 text-xs font-medium text-offwhite/85 transition duration-300 hover:bg-white/15 hover:text-offwhite">05 District</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        id="hero-prev-btn"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-ink/55 text-offwhite backdrop-blur-md transition hover:bg-offwhite hover:text-ink"
+                        aria-label="Previous hero screen"
+                    >
+                        ←
+                    </button>
+                    <button
+                        type="button"
+                        id="hero-next-btn"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-ink/55 text-offwhite backdrop-blur-md transition hover:bg-offwhite hover:text-ink"
+                        aria-label="Next hero screen"
+                    >
+                        →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             ABOUT SECTION
+             ================================================================ -->
+        <section id="about" class="py-24 sm:py-32">
+            <div class="mx-auto grid max-w-studio gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
+                <div class="lg:col-span-4" data-reveal>
+                    <span class="inline-block rounded-full border border-ink/15 bg-sand/35 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-ink">
+                        About Oakline
+                    </span>
+                    <p class="mt-4 text-sm leading-relaxed text-ink/70">
+                        Founded in the Pacific Northwest, Oakline Studio pairs architectural craft with environmental engineering for projects that belong effortlessly to their terrain.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8" data-reveal>
+                    <h2 class="font-display-tight text-4xl font-bold text-ink sm:text-5xl lg:text-6xl">
+                        Architecture shaped by landscape, natural light, and enduring timber craft.
+                    </h2>
+
+                    <div class="mt-12 grid grid-cols-1 gap-6 border-t border-ink/10 pt-10 sm:grid-cols-3">
+                        <div class="rounded-[28px] bg-sand/35 p-6">
+                            <p class="font-display-tight text-5xl font-bold text-ink">140+</p>
+                            <p class="mt-2 text-sm font-medium text-ink/75">Built projects delivered across coastal, desert, and alpine regions</p>
+                        </div>
+                        <div class="rounded-[28px] bg-sand/35 p-6">
+                            <p class="font-display-tight text-5xl font-bold text-ink">28</p>
+                            <p class="mt-2 text-sm font-medium text-ink/75">Regional and international sustainable architecture honors</p>
+                        </div>
+                        <div class="rounded-[28px] bg-sand/35 p-6">
+                            <p class="font-display-tight text-5xl font-bold text-ink">16 yrs</p>
+                            <p class="mt-2 text-sm font-medium text-ink/75">Continuous architectural practice led by senior design partners</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             RECOGNITION & HONORS SCREEN
+             ================================================================ -->
+        <section class="border-t border-ink/10 py-14" aria-label="Awards and publications">
+            <div class="mx-auto max-w-studio px-5 sm:px-8 lg:px-10">
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+                    <div class="rounded-[24px] border border-ink/10 bg-white/55 p-5">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre">2026 Winner</p>
+                        <h3 class="font-display-tight mt-2 text-2xl font-bold text-ink">AIA Northwest Honor</h3>
+                        <p class="mt-1 text-xs text-ink/70">Alder Creek Pavilion · Residential Architecture</p>
+                    </div>
+                    <div class="rounded-[24px] border border-ink/10 bg-white/55 p-5">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre">2025 Finalist</p>
+                        <h3 class="font-display-tight mt-2 text-2xl font-bold text-ink">ArchDaily Building</h3>
+                        <p class="mt-1 text-xs text-ink/70">Fernhill Civic Library · Cultural Public Space</p>
+                    </div>
+                    <div class="rounded-[24px] border border-ink/10 bg-white/55 p-5">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre">2024 Certified</p>
+                        <h3 class="font-display-tight mt-2 text-2xl font-bold text-ink">ILFI Zero Carbon</h3>
+                        <p class="mt-1 text-xs text-ink/70">Kestrel Timber Commons · Workplace Mass Timber</p>
+                    </div>
+                    <div class="rounded-[24px] border border-ink/10 bg-white/55 p-5">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre">2024 Honor</p>
+                        <h3 class="font-display-tight mt-2 text-2xl font-bold text-ink">Wood Design Award</h3>
+                        <p class="mt-1 text-xs text-ink/70">Excellence in Exposed Structural Joinery</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             SERVICES SECTION (6 Cards)
+             ================================================================ -->
+        <section id="services" class="border-t border-ink/10 bg-sand/25 py-24 sm:py-32">
+            <div class="mx-auto max-w-studio px-5 sm:px-8 lg:px-10">
+                <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Disciplines</p>
+                        <h2 class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-6xl">
+                            Comprehensive Practice
+                        </h2>
+                    </div>
+                    <p class="max-w-md text-sm leading-relaxed text-ink/75">
+                        Integrated capabilities from early topographic feasibility through bespoke furniture detailing and net-zero commissioning.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <!-- Card 1 -->
+                    <article class="group flex flex-col justify-between rounded-[32px] border border-ink/10 bg-offwhite p-8 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal>
+                        <div>
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand/50 text-ink">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg>
+                            </div>
+                            <h3 class="font-display-tight mt-6 text-2xl font-bold text-ink">Architecture Design</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-ink/75">Custom residences, civic pavilions, and timber-and-stone structures sculpted around sun path, wind, and bedrock geometry.</p>
+                        </div>
+                        <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink transition group-hover:text-ochre">
+                            <span>Discuss scope</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="group flex flex-col justify-between rounded-[32px] border border-ink/10 bg-offwhite p-8 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal>
+                        <div>
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand/50 text-ink">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16v4H4zM6 17v3m12-3v3M7 13V6a2 2 0 012-2h6a2 2 0 012 2v7"/></svg>
+                            </div>
+                            <h3 class="font-display-tight mt-6 text-2xl font-bold text-ink">Interior Design</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-ink/75">Calm tactile interiors blending lime wash, honed stone, natural linen, and custom millwork scaled for quiet daily living.</p>
+                        </div>
+                        <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink transition group-hover:text-ochre">
+                            <span>Discuss scope</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="group flex flex-col justify-between rounded-[32px] border border-ink/10 bg-offwhite p-8 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal>
+                        <div>
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand/50 text-ink">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zm6-2v14m6-12v14"/></svg>
+                            </div>
+                            <h3 class="font-display-tight mt-6 text-2xl font-bold text-ink">Urban Planning</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-ink/75">Walkable eco-districts, watershed-sensitive site masterplans, and shared green infrastructure connecting communities with nature.</p>
+                        </div>
+                        <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink transition group-hover:text-ochre">
+                            <span>Discuss scope</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="group flex flex-col justify-between rounded-[32px] border border-ink/10 bg-offwhite p-8 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal>
+                        <div>
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand/50 text-ink">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-7c0-5 7-11 7-11s7 6 7 11a7 7 0 01-14 0z"/></svg>
+                            </div>
+                            <h3 class="font-display-tight mt-6 text-2xl font-bold text-ink">Sustainable Consulting</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-ink/75">Daylight simulations, whole-life carbon audits, Passive House envelopes, and net-positive energy strategy for every scale.</p>
+                        </div>
+                        <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink transition group-hover:text-ochre">
+                            <span>Discuss scope</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="group flex flex-col justify-between rounded-[32px] border border-ink/10 bg-offwhite p-8 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal>
+                        <div>
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand/50 text-ink">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 16l9.5-9.5a2.12 2.12 0 113 3L10 19l-4 1 1-4z"/></svg>
+                            </div>
+                            <h3 class="font-display-tight mt-6 text-2xl font-bold text-ink">Renovation</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-ink/75">Sensitive adaptive reuse of mid-century timber and masonry structures, preserving embodied carbon while elevating performance.</p>
+                        </div>
+                        <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink transition group-hover:text-ochre">
+                            <span>Discuss scope</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="group flex flex-col justify-between rounded-[32px] border border-ink/10 bg-offwhite p-8 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl" data-reveal>
+                        <div>
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand/50 text-ink">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 0v10m9-5l-9 5-9-5"/></svg>
+                            </div>
+                            <h3 class="font-display-tight mt-6 text-2xl font-bold text-ink">3D Visualization</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-ink/75">Physically calibrated sun studies, photorealistic architectural stills, and VR walk-throughs for confident stakeholder alignment.</p>
+                        </div>
+                        <a href="#contact" class="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink transition group-hover:text-ochre">
+                            <span>Discuss scope</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             FEATURED PROJECTS (Asymmetric Grid + Category Filter)
+             ================================================================ -->
+        <section id="projects" class="py-24 sm:py-32">
+            <div class="mx-auto max-w-studio px-5 sm:px-8 lg:px-10">
+                <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Selected Works</p>
+                        <h2 class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-6xl">
+                            Featured Projects
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+                        <button type="button" class="project-filter-btn rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-offwhite transition duration-300" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="project-filter-btn rounded-full border border-ink/15 bg-white/60 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink/75 transition duration-300 hover:border-ink hover:text-ink" data-filter="Residential" aria-pressed="false">Residential</button>
+                        <button type="button" class="project-filter-btn rounded-full border border-ink/15 bg-white/60 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink/75 transition duration-300 hover:border-ink hover:text-ink" data-filter="Commercial" aria-pressed="false">Commercial</button>
+                        <button type="button" class="project-filter-btn rounded-full border border-ink/15 bg-white/60 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink/75 transition duration-300 hover:border-ink hover:text-ink" data-filter="Cultural" aria-pressed="false">Cultural</button>
+                    </div>
+                </div>
+
+                <div class="mt-14 grid gap-7 md:grid-cols-12">
+                    <!-- Project 01 (Wide 7 cols) -->
+                    <article class="project-card group relative overflow-hidden rounded-[32px] md:col-span-7" data-category="Residential" data-reveal>
+                        <button type="button" data-project-key="alder" class="block h-full w-full text-left" aria-label="Open case study for Alder Creek Pavilion">
+                            <img src="assets/images/project-01.jpg" alt="Meadow Timber Pavilion overlooking a planted courtyard pond" width="1024" height="771" loading="lazy" class="h-[340px] w-full object-cover transition duration-700 ease-out group-hover:scale-105 sm:h-[420px]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-offwhite">
+                                <div>
+                                    <span class="rounded-full border border-white/30 bg-offwhite/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider backdrop-blur-md">Residential</span>
+                                    <h3 class="font-display-tight mt-3 text-3xl font-bold">Alder Creek Pavilion</h3>
+                                    <p class="mt-1 text-sm text-offwhite/80">Hood River, Oregon · 2026</p>
+                                </div>
+                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-offwhite text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <!-- Project 02 (5 cols) -->
+                    <article class="project-card group relative overflow-hidden rounded-[32px] md:col-span-5" data-category="Cultural" data-reveal>
+                        <button type="button" data-project-key="fernhill" class="block h-full w-full text-left" aria-label="Open case study for Fernhill Civic Library">
+                            <img src="assets/images/project-02.jpg" alt="Hillside Timber and Glass Public Library with green roof" width="1376" height="768" loading="lazy" class="h-[340px] w-full object-cover transition duration-700 ease-out group-hover:scale-105 sm:h-[420px]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-offwhite">
+                                <div>
+                                    <span class="rounded-full border border-white/30 bg-offwhite/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider backdrop-blur-md">Cultural</span>
+                                    <h3 class="font-display-tight mt-3 text-3xl font-bold">Fernhill Civic Library</h3>
+                                    <p class="mt-1 text-sm text-offwhite/80">Bellingham, WA · 2025</p>
+                                </div>
+                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-offwhite text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <!-- Project 03 (5 cols) -->
+                    <article class="project-card group relative overflow-hidden rounded-[32px] md:col-span-5" data-category="Residential" data-reveal>
+                        <button type="button" data-project-key="solstice" class="block h-full w-full text-left" aria-label="Open case study for Solstice Cliff House">
+                            <img src="assets/images/project-03.jpg" alt="Cantilevered dry-stone villa overlooking coastal horizon at sunset" width="822" height="1024" loading="lazy" class="h-[380px] w-full object-cover transition duration-700 ease-out group-hover:scale-105 sm:h-[460px]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-offwhite">
+                                <div>
+                                    <span class="rounded-full border border-white/30 bg-offwhite/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider backdrop-blur-md">Residential</span>
+                                    <h3 class="font-display-tight mt-3 text-3xl font-bold">Solstice Cliff House</h3>
+                                    <p class="mt-1 text-sm text-offwhite/80">Big Sur, California · 2025</p>
+                                </div>
+                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-offwhite text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <!-- Project 04 (Wide 7 cols) -->
+                    <article class="project-card group relative overflow-hidden rounded-[32px] md:col-span-7" data-category="Commercial" data-reveal>
+                        <button type="button" data-project-key="kestrel" class="block h-full w-full text-left" aria-label="Open case study for Kestrel Timber Commons">
+                            <img src="assets/images/project-04.jpg" alt="Mass timber and glass office building with landscaped rooftop terraces" width="1024" height="771" loading="lazy" class="h-[380px] w-full object-cover transition duration-700 ease-out group-hover:scale-105 sm:h-[460px]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-offwhite">
+                                <div>
+                                    <span class="rounded-full border border-white/30 bg-offwhite/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider backdrop-blur-md">Commercial</span>
+                                    <h3 class="font-display-tight mt-3 text-3xl font-bold">Kestrel Timber Commons</h3>
+                                    <p class="mt-1 text-sm text-offwhite/80">Portland, Oregon · 2024</p>
+                                </div>
+                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-offwhite text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <!-- Project 05 (6 cols) -->
+                    <article class="project-card group relative overflow-hidden rounded-[32px] md:col-span-6" data-category="Residential" data-reveal>
+                        <button type="button" data-project-key="juniper" class="block h-full w-full text-left" aria-label="Open case study for Juniper Atrium Residence">
+                            <img src="assets/images/project-05.jpg" alt="Sun-drenched minimalist courtyard with mature olive tree and timber louvers" width="822" height="1024" loading="lazy" class="h-[360px] w-full object-cover transition duration-700 ease-out group-hover:scale-105 sm:h-[420px]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-offwhite">
+                                <div>
+                                    <span class="rounded-full border border-white/30 bg-offwhite/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider backdrop-blur-md">Residential</span>
+                                    <h3 class="font-display-tight mt-3 text-3xl font-bold">Juniper Atrium Residence</h3>
+                                    <p class="mt-1 text-sm text-offwhite/80">Santa Fe, New Mexico · 2024</p>
+                                </div>
+                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-offwhite text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <!-- Project 06 (6 cols) -->
+                    <article class="project-card group relative overflow-hidden rounded-[32px] md:col-span-6" data-category="Cultural" data-reveal>
+                        <button type="button" data-project-key="basalt" class="block h-full w-full text-left" aria-label="Open case study for Basalt Basin Gallery">
+                            <img src="assets/images/project-06.jpg" alt="Minimalist travertine limestone and warm oak art museum pavilion" width="1376" height="768" loading="lazy" class="h-[360px] w-full object-cover transition duration-700 ease-out group-hover:scale-105 sm:h-[420px]">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"></div>
+                            <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 text-offwhite">
+                                <div>
+                                    <span class="rounded-full border border-white/30 bg-offwhite/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider backdrop-blur-md">Cultural</span>
+                                    <h3 class="font-display-tight mt-3 text-3xl font-bold">Basalt Basin Gallery</h3>
+                                    <p class="mt-1 text-sm text-offwhite/80">Bend, Oregon · 2023</p>
+                                </div>
+                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-offwhite text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                            </div>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             SUSTAINABILITY & RESEARCH (Split Layout + Material Spec + Metrics)
+             ================================================================ -->
+        <section id="research" class="border-y border-ink/10 bg-sand/30 py-24 sm:py-32">
+            <div class="mx-auto grid max-w-studio items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
+                <div class="lg:col-span-6" data-reveal>
+                    <div class="overflow-hidden rounded-[40px] shadow-xl">
+                        <img
+                            src="assets/images/sustain-1.jpg"
+                            alt="Layered rammed earth wall paired with reclaimed timber rafters and flush solar array"
+                            width="1024"
+                            height="771"
+                            loading="lazy"
+                            class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105"
+                        >
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6" data-reveal>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Material Research Lab</p>
+                    <h2 class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-5xl">
+                        Regenerative Tectonics &amp; Low-Carbon Assemblies
+                    </h2>
+                    <p class="mt-5 text-base leading-relaxed text-ink/80">
+                        Every material in an Oakline structure is audited for embodied carbon, indoor air purity, and local provenance before drawing a single construction detail.
+                    </p>
+
+                    <!-- Interactive Assembly Spec Switcher Screen -->
+                    <div class="mt-6 rounded-[28px] border border-ink/10 bg-offwhite/85 p-5" role="region" aria-label="Material assembly explorer">
+                        <div class="flex flex-wrap gap-2" role="tablist">
+                            <button type="button" data-spec-tab="envelope" role="tab" aria-selected="true" class="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-offwhite transition">Envelope Assembly</button>
+                            <button type="button" data-spec-tab="timber" role="tab" aria-selected="false" class="rounded-full border border-ink/15 bg-offwhite/70 px-4 py-2 text-xs font-semibold text-ink/75 transition hover:border-ink">Timber Joinery</button>
+                            <button type="button" data-spec-tab="solar" role="tab" aria-selected="false" class="rounded-full border border-ink/15 bg-offwhite/70 px-4 py-2 text-xs font-semibold text-ink/75 transition hover:border-ink">Solar &amp; Water Loop</button>
+                        </div>
+
+                        <div data-spec-panel="envelope" class="mt-4 text-sm text-ink/80">
+                            <p class="font-semibold text-ink">R-44 Wood-Fiber Wall + Vapor-Open Lime Membrane</p>
+                            <p class="mt-1">Thermal bridge-free exterior rigid wood insulation eliminates winter condensation while lowering peak cooling loads by 48%.</p>
+                        </div>
+                        <div data-spec-panel="timber" class="mt-4 hidden text-sm text-ink/80">
+                            <p class="font-semibold text-ink">CNC-Milled Douglas Fir Glulam &amp; Concealed Knife Plates</p>
+                            <p class="mt-1">Dry-bolted modular connections enable clean disassembly and timber reuse at the end of a 100-year service life.</p>
+                        </div>
+                        <div data-spec-panel="solar" class="mt-4 hidden text-sm text-ink/80">
+                            <p class="font-semibold text-ink">BIPV Roof Plane + 6,000-Gallon Rainwater Bioswale Cistern</p>
+                            <p class="mt-1">Flush matte photovoltaic tiles pair with heat-recovery ventilation and gravity landscape irrigation.</p>
+                        </div>
+                    </div>
+
+                    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+                        <li class="rounded-[24px] border border-ink/10 bg-offwhite/80 p-4">
+                            <p class="text-sm font-semibold text-ink">Rammed Local Earth</p>
+                            <p class="mt-1 text-xs text-ink/70">Compacted site subsoils regulating interior humidity and thermal lag.</p>
+                        </li>
+                        <li class="rounded-[24px] border border-ink/10 bg-offwhite/80 p-4">
+                            <p class="text-sm font-semibold text-ink">FSC Cross-Laminated Timber</p>
+                            <p class="mt-1 text-xs text-ink/70">Sequestering biogenic carbon across long structural spans.</p>
+                        </li>
+                        <li class="rounded-[24px] border border-ink/10 bg-offwhite/80 p-4">
+                            <p class="text-sm font-semibold text-ink">Recycled Pozzolan Concrete</p>
+                            <p class="mt-1 text-xs text-ink/70">Slag-and-ash binder blends reducing clinker emissions at foundations.</p>
+                        </li>
+                        <li class="rounded-[24px] border border-ink/10 bg-offwhite/80 p-4">
+                            <p class="text-sm font-semibold text-ink">Building-Integrated Solar</p>
+                            <p class="mt-1 text-xs text-ink/70">Flush standing-seam arrays paired with smart thermal battery storage.</p>
+                        </li>
+                    </ul>
+
+                    <!-- Metric Strip -->
+                    <div class="mt-8 grid grid-cols-3 gap-4 rounded-[28px] bg-ink p-6 text-offwhite">
+                        <div>
+                            <p class="font-display-tight text-3xl font-bold text-ochre sm:text-4xl">68%</p>
+                            <p class="mt-1 text-xs text-offwhite/80">Operational energy saved</p>
+                        </div>
+                        <div>
+                            <p class="font-display-tight text-3xl font-bold text-ochre sm:text-4xl">84%</p>
+                            <p class="mt-1 text-xs text-offwhite/80">Recycled &amp; bio materials</p>
+                        </div>
+                        <div>
+                            <p class="font-display-tight text-3xl font-bold text-ochre sm:text-4xl">-52%</p>
+                            <p class="mt-1 text-xs text-offwhite/80">Embodied carbon cut</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             PROCESS (4 Numbered Steps: Discover -> Design -> Develop -> Deliver)
+             ================================================================ -->
+        <section id="process" class="py-24 sm:py-32">
+            <div class="mx-auto max-w-studio px-5 sm:px-8 lg:px-10">
+                <div class="max-w-2xl" data-reveal>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Methodology</p>
+                    <h2 class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-6xl">
+                        From Terrain to Handover
+                    </h2>
+                </div>
+
+                <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="rounded-[32px] border border-ink/10 bg-white/60 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg" data-reveal>
+                        <span class="inline-flex rounded-full bg-sand/60 px-3.5 py-1 text-xs font-bold tracking-wider text-ink">01</span>
+                        <h3 class="font-display-tight mt-6 text-3xl font-bold text-ink">Discover</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-ink/75">Topographic survey, microclimate wind-and-sun logging, soil sampling, and deep client program mapping.</p>
+                    </article>
+
+                    <article class="rounded-[32px] border border-ink/10 bg-white/60 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg" data-reveal>
+                        <span class="inline-flex rounded-full bg-sand/60 px-3.5 py-1 text-xs font-bold tracking-wider text-ink">02</span>
+                        <h3 class="font-display-tight mt-6 text-3xl font-bold text-ink">Design</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-ink/75">Physical timber study models, passive solar massing studies, and real-time 3D spatial daylight walkthroughs.</p>
+                    </article>
+
+                    <article class="rounded-[32px] border border-ink/10 bg-white/60 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg" data-reveal>
+                        <span class="inline-flex rounded-full bg-sand/60 px-3.5 py-1 text-xs font-bold tracking-wider text-ink">03</span>
+                        <h3 class="font-display-tight mt-6 text-3xl font-bold text-ink">Develop</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-ink/75">Structural timber detailing, airtight envelope drawings, MEP integration, and municipal permitting documentation.</p>
+                    </article>
+
+                    <article class="rounded-[32px] border border-ink/10 bg-white/60 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg" data-reveal>
+                        <span class="inline-flex rounded-full bg-sand/60 px-3.5 py-1 text-xs font-bold tracking-wider text-ink">04</span>
+                        <h3 class="font-display-tight mt-6 text-3xl font-bold text-ink">Deliver</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-ink/75">Dedicated site observation, millwork craft verification, blower-door commissioning, and seasonal tuning.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TEAM (4 Studio Portrait Cards)
+             ================================================================ -->
+        <section id="team" class="border-t border-ink/10 bg-sand/25 py-24 sm:py-32">
+            <div class="mx-auto max-w-studio px-5 sm:px-8 lg:px-10">
+                <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Leadership</p>
+                        <h2 class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-6xl">
+                            Studio Partners
+                        </h2>
+                    </div>
+                    <p class="max-w-md text-sm text-ink/75">
+                        Architects, structural timber specialists, and environmental analysts collaborating under one roof.
+                    </p>
+                </div>
+
+                <div class="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="group" data-reveal>
+                        <div class="overflow-hidden rounded-[32px] bg-sand/40">
+                            <img src="assets/images/team-01.jpg" alt="Portrait of Clara Lind, Founding Principal" width="896" height="1200" loading="lazy" class="aspect-[4/5] w-full object-cover object-top transition duration-700 group-hover:scale-105">
+                        </div>
+                        <h3 class="font-display-tight mt-5 text-2xl font-bold text-ink">Clara Lind, AIA</h3>
+                        <p class="mt-1 text-sm text-ink/70">Founding Principal · Lead Architect</p>
+                    </article>
+
+                    <article class="group" data-reveal>
+                        <div class="overflow-hidden rounded-[32px] bg-sand/40">
+                            <img src="assets/images/team-02.jpg" alt="Portrait of Henrik Voss, Design Director" width="896" height="1200" loading="lazy" class="aspect-[4/5] w-full object-cover object-top transition duration-700 group-hover:scale-105">
+                        </div>
+                        <h3 class="font-display-tight mt-5 text-2xl font-bold text-ink">Henrik Voss</h3>
+                        <p class="mt-1 text-sm text-ink/70">Partner · Mass Timber &amp; Tectonics</p>
+                    </article>
+
+                    <article class="group" data-reveal>
+                        <div class="overflow-hidden rounded-[32px] bg-sand/40">
+                            <img src="assets/images/team-03.jpg" alt="Portrait of Maya Patel, Sustainability Director" width="896" height="1200" loading="lazy" class="aspect-[4/5] w-full object-cover object-top transition duration-700 group-hover:scale-105">
+                        </div>
+                        <h3 class="font-display-tight mt-5 text-2xl font-bold text-ink">Maya Patel</h3>
+                        <p class="mt-1 text-sm text-ink/70">Director of Building Science</p>
+                    </article>
+
+                    <article class="group" data-reveal>
+                        <div class="overflow-hidden rounded-[32px] bg-sand/40">
+                            <img src="assets/images/team-04.jpg" alt="Portrait of Mateo Reyes, Interior Architecture Lead" width="896" height="1200" loading="lazy" class="aspect-[4/5] w-full object-cover object-top transition duration-700 group-hover:scale-105">
+                        </div>
+                        <h3 class="font-display-tight mt-5 text-2xl font-bold text-ink">Mateo Reyes</h3>
+                        <p class="mt-1 text-sm text-ink/70">Head of Interior Architecture</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TESTIMONIALS CAROUSEL
+             ================================================================ -->
+        <section class="py-24 sm:py-28" aria-label="Client testimonials">
+            <div class="mx-auto max-w-studio px-5 sm:px-8 lg:px-10">
+                <div class="rounded-[40px] border border-ink/10 bg-sand/35 p-8 sm:p-12 lg:p-16" data-reveal>
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Client Perspectives</p>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="testimonial-prev" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-offwhite text-ink transition hover:bg-ink hover:text-offwhite" aria-label="Previous testimonial">←</button>
+                            <button type="button" id="testimonial-next" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 bg-offwhite text-ink transition hover:bg-ink hover:text-offwhite" aria-label="Next testimonial">→</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 min-h-[160px]">
+                        <blockquote data-testimonial="0">
+                            <p class="font-display-tight text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
+                                “Oakline anchored our desert house so naturally into the ridge that even in August highs our cooling runs on quiet solar surplus.”
+                            </p>
+                            <footer class="mt-6 text-sm font-medium text-ink/75">Nadia &amp; Thomas Mercer · Alder Creek Pavilion</footer>
+                        </blockquote>
+
+                        <blockquote data-testimonial="1" class="hidden">
+                            <p class="font-display-tight text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
+                                “Their library team turned a steep watershed challenge into our city’s most visited public green roof sanctuary.”
+                            </p>
+                            <footer class="mt-6 text-sm font-medium text-ink/75">Elena Kowalski · Fernhill Civic Trust</footer>
+                        </blockquote>
+
+                        <blockquote data-testimonial="2" class="hidden">
+                            <p class="font-display-tight text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
+                                “From early cardboard light studies to custom white-oak joinery, every millimeter feels calm, honest, and built to outlast trends.”
+                            </p>
+                            <footer class="mt-6 text-sm font-medium text-ink/75">David Cho · Kestrel Timber Commons</footer>
+                        </blockquote>
+                    </div>
+
+                    <div class="mt-8 flex items-center gap-2">
+                        <button type="button" data-testimonial-dot="0" class="h-2 w-8 rounded-full bg-ink transition-all duration-300" aria-label="Show testimonial 1" aria-current="true"></button>
+                        <button type="button" data-testimonial-dot="1" class="h-2 w-2 rounded-full bg-taupe/60 transition-all duration-300" aria-label="Show testimonial 2" aria-current="false"></button>
+                        <button type="button" data-testimonial-dot="2" class="h-2 w-2 rounded-full bg-taupe/60 transition-all duration-300" aria-label="Show testimonial 3" aria-current="false"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             FULL-BLEED CTA BANNER
+             ================================================================ -->
+        <section class="px-5 pb-20 sm:px-8 lg:px-10">
+            <div class="relative mx-auto max-w-studio overflow-hidden rounded-[40px]" data-reveal>
+                <img src="assets/images/cta.jpg" alt="Aerial sunrise view of a sustainable timber eco-village nestled among forest trees" width="1024" height="578" loading="lazy" class="h-[420px] w-full object-cover sm:h-[500px]">
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-ink/20"></div>
+                <div class="absolute inset-0 flex flex-col justify-end p-8 text-offwhite sm:p-14 lg:p-16">
+                    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-sand">New Commissions 2027</p>
+                    <h2 class="font-display-tight mt-3 max-w-3xl text-4xl font-bold sm:text-6xl lg:text-7xl">
+                        Ready to build in dialogue with your land?
+                    </h2>
+                    <div class="mt-7">
+                        <a href="#contact" class="group inline-flex items-center gap-3 rounded-full bg-offwhite px-7 py-4 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-sand">
+                            <span>Start your project</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             COMMISSION FAQ ACCORDION
+             ================================================================ -->
+        <section id="faq" class="border-t border-ink/10 py-20 sm:py-24">
+            <div class="mx-auto grid max-w-studio gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
+                <div class="lg:col-span-4" data-reveal>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Clarity First</p>
+                    <h2 class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-5xl">
+                        Studio Scope &amp; Answers
+                    </h2>
+                    <p class="mt-4 text-sm leading-relaxed text-ink/75">
+                        Key operational notes for landowners, developers, and civic trusts planning a project with Oakline Studio.
+                    </p>
+                </div>
+
+                <div class="space-y-3 lg:col-span-8" data-reveal>
+                    <div class="rounded-[24px] border border-ink/10 bg-white/65 px-6 py-4">
+                        <button type="button" data-faq-btn aria-expanded="true" aria-controls="faq-1" class="flex w-full items-center justify-between gap-4 text-left font-semibold text-ink">
+                            <span>How long do residential and civic commissions typically take?</span>
+                            <span data-faq-icon class="text-xl font-normal text-ochre">−</span>
+                        </button>
+                        <p id="faq-1" class="mt-3 text-sm leading-relaxed text-ink/75">
+                            Schematic design and site modeling typically take 8–12 weeks, construction documentation runs 12–16 weeks alongside permitting, and construction spans 12–20 months depending on terrain access.
+                        </p>
+                    </div>
+
+                    <div class="rounded-[24px] border border-ink/10 bg-white/65 px-6 py-4">
+                        <button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-2" class="flex w-full items-center justify-between gap-4 text-left font-semibold text-ink">
+                            <span>Do you build outside the Pacific Northwest?</span>
+                            <span data-faq-icon class="text-xl font-normal text-ochre">+</span>
+                        </button>
+                        <p id="faq-2" class="mt-3 hidden text-sm leading-relaxed text-ink/75">
+                            Yes — our active portfolio spans desert climates in New Mexico, coastal California, alpine mountain ridges, and regional international collaborations with licensed local engineers of record.
+                        </p>
+                    </div>
+
+                    <div class="rounded-[24px] border border-ink/10 bg-white/65 px-6 py-4">
+                        <button type="button" data-faq-btn aria-expanded="false" aria-controls="faq-3" class="flex w-full items-center justify-between gap-4 text-left font-semibold text-ink">
+                            <span>How are Passive House and net-zero metrics verified on site?</span>
+                            <span data-faq-icon class="text-xl font-normal text-ochre">+</span>
+                        </button>
+                        <p id="faq-3" class="mt-3 hidden text-sm leading-relaxed text-ink/75">
+                            Every envelope goes through PHPP thermal modeling in Design Development, mid-construction infrared moisture checks, and certified blower-door airtightness testing before interior finishes begin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CONTACT SECTION
+             ================================================================ -->
+        <section id="contact" class="border-t border-ink/10 bg-sand/20 py-24 sm:py-32">
+            <div class="mx-auto grid max-w-studio gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
+                <div class="lg:col-span-5" data-reveal>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Inquiries</p>
+                    <h2 class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-6xl">
+                        Begin a Conversation
+                    </h2>
+                    <p class="mt-5 text-base leading-relaxed text-ink/75">
+                        Share your site location, ambitions, and approximate schedule. Our partners review every new brief within two studio days.
+                    </p>
+
+                    <div class="mt-10 space-y-5 border-t border-ink/10 pt-8 text-sm">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-ink/55">Direct Email</p>
+                            <a href="mailto:hello@oaklinestudio.com" class="mt-1 inline-block font-semibold text-ink hover:text-ochre">hello@oaklinestudio.com</a>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-ink/55">Studio Address</p>
+                            <p class="mt-1 text-ink/85">420 Cedar Ridge Way, Suite 300<br>Portland, OR 97205</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-ink/55">Follow</p>
+                            <div class="mt-2 flex flex-wrap gap-4 font-medium text-ink">
+                                <a href="#" class="transition hover:text-ochre">Instagram</a>
+                                <a href="#" class="transition hover:text-ochre">LinkedIn</a>
+                                <a href="#" class="transition hover:text-ochre">ArchDaily</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7" data-reveal>
+                    <form id="oakline-contact-form" class="rounded-[40px] border border-ink/10 bg-offwhite p-6 shadow-xl sm:p-10" novalidate>
+                        <div id="oakline-contact-status" class="hidden" role="status" aria-live="polite"></div>
+
+                        <div class="grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label for="c-name" class="block text-xs font-semibold uppercase tracking-wider text-ink/70">Full Name *</label>
+                                <input id="c-name" type="text" required placeholder="Alex Rivera" class="mt-2 min-h-[48px] w-full rounded-2xl border border-ink/15 bg-white/80 px-4 text-sm text-ink placeholder:text-ink/35 focus:border-ochre focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="c-email" class="block text-xs font-semibold uppercase tracking-wider text-ink/70">Email Address *</label>
+                                <input id="c-email" type="email" required placeholder="alex@example.com" class="mt-2 min-h-[48px] w-full rounded-2xl border border-ink/15 bg-white/80 px-4 text-sm text-ink placeholder:text-ink/35 focus:border-ochre focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label for="c-type" class="block text-xs font-semibold uppercase tracking-wider text-ink/70">Project Type</label>
+                                <select id="c-type" class="mt-2 min-h-[48px] w-full rounded-2xl border border-ink/15 bg-white/80 px-4 text-sm text-ink focus:border-ochre focus:outline-none">
+                                    <option value="Residential">Custom Residence</option>
+                                    <option value="Commercial">Commercial / Timber Office</option>
+                                    <option value="Cultural">Cultural / Civic Pavilion</option>
+                                    <option value="Renovation">Adaptive Renovation</option>
+                                    <option value="Consulting">Sustainable Consulting</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="c-budget" class="block text-xs font-semibold uppercase tracking-wider text-ink/70">Target Budget</label>
+                                <input id="c-budget" type="text" placeholder="e.g. $800k – $2.5M" class="mt-2 min-h-[48px] w-full rounded-2xl border border-ink/15 bg-white/80 px-4 text-sm text-ink placeholder:text-ink/35 focus:border-ochre focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <label for="c-message" class="block text-xs font-semibold uppercase tracking-wider text-ink/70">Project Brief &amp; Site Context *</label>
+                            <textarea id="c-message" rows="5" required placeholder="Tell us about the land, climate, program, and preferred timeline..." class="mt-2 w-full rounded-2xl border border-ink/15 bg-white/80 p-4 text-sm text-ink placeholder:text-ink/35 focus:border-ochre focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-ink px-7 py-4 text-sm font-semibold text-offwhite transition duration-300 hover:bg-ochre sm:w-auto">
+                            <span>Send Studio Inquiry</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="bg-ink py-16 text-offwhite">
+        <div class="mx-auto max-w-studio px-5 sm:px-8 lg:px-10">
+            <div class="grid gap-10 border-b border-white/15 pb-12 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                    <div class="inline-flex items-center gap-3">
+                        <svg class="h-8 w-8 text-offwhite" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="currentColor" stroke-width="1.75"/>
+                            <path d="M9.5 26.5L18 9.5L26.5 26.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13 21.5H23" stroke="#B9793A" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                        <span class="font-display text-xl font-bold uppercase tracking-tight">Oakline Studio</span>
+                    </div>
+                    <p class="mt-4 max-w-sm text-sm text-offwhite/70">
+                        Architecture shaped by landscape. Crafting resilient low-carbon buildings across residential, civic, and cultural domains.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-taupe">Navigation</p>
+                    <ul class="mt-4 space-y-2.5 text-sm text-offwhite/80">
+                        <li><a href="#about" class="hover:text-ochre">About</a></li>
+                        <li><a href="#services" class="hover:text-ochre">Services</a></li>
+                        <li><a href="#projects" class="hover:text-ochre">Featured Projects</a></li>
+                        <li><a href="#research" class="hover:text-ochre">Sustainability</a></li>
+                        <li><a href="#team" class="hover:text-ochre">Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-taupe">Field Notes Newsletter</p>
+                    <p class="mt-3 text-sm text-offwhite/75">Seasonal essays on passive timber assemblies and site research.</p>
+                    <form id="oakline-newsletter-form" class="mt-4 flex gap-2" novalidate>
+                        <label for="n-email" class="sr-only">Email address for newsletter</label>
+                        <input id="n-email" type="email" placeholder="you@domain.com" class="min-h-[44px] flex-1 rounded-full border border-white/20 bg-white/10 px-4 text-sm text-offwhite placeholder:text-white/40 focus:border-ochre focus:outline-none">
+                        <button type="submit" class="rounded-full bg-ochre px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-offwhite transition hover:bg-sand hover:text-ink">
+                            Join
+                        </button>
+                    </form>
+                    <p id="oakline-newsletter-status" class="mt-2 text-xs text-offwhite/60"></p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col justify-between gap-4 text-xs text-offwhite/60 sm:flex-row sm:items-center">
+                <p>© 2026 Oakline Studio. Concept design for portfolio purposes.</p>
+                <div class="flex gap-5">
+                    <a href="#" class="hover:text-offwhite">Privacy</a>
+                    <a href="#" class="hover:text-offwhite">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         FEATURED PROJECT CASE STUDY SCREEN MODAL
+         ================================================================ -->
+    <div id="project-detail-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-ink/85 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <div class="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[36px] bg-offwhite p-5 text-ink shadow-2xl sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="pm-category" class="rounded-full border border-ink/15 bg-sand/50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-ink"></span>
+                    <h3 id="pm-title" class="font-display-tight mt-3 text-4xl font-bold text-ink sm:text-5xl"></h3>
+                    <p id="pm-meta" class="mt-1 text-sm text-ink/70"></p>
+                </div>
+                <button type="button" id="pm-close" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition hover:bg-ink hover:text-offwhite" aria-label="Close project case study">
+                    ✕
+                </button>
+            </div>
+
+            <div class="mt-6 overflow-hidden rounded-[24px]">
+                <img id="pm-img" src="assets/images/project-01.jpg" alt="" class="aspect-[16/10] w-full object-cover">
+            </div>
+
+            <div class="mt-6 grid gap-4 rounded-[24px] bg-sand/35 p-5 sm:grid-cols-3">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-ink/60">Floor Area</p>
+                    <p id="pm-area" class="mt-1 text-sm font-semibold text-ink"></p>
+                </div>
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-ink/60">Carbon Benchmark</p>
+                    <p id="pm-carbon" class="mt-1 text-sm font-semibold text-ink"></p>
+                </div>
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-ink/60">Structural System</p>
+                    <p id="pm-system" class="mt-1 text-sm font-semibold text-ink"></p>
+                </div>
+            </div>
+
+            <p id="pm-summary" class="mt-6 text-base leading-relaxed text-ink/85"></p>
+
+            <div class="mt-7 flex flex-wrap justify-end gap-3 border-t border-ink/10 pt-5">
+                <a href="#contact" data-pm-cta class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-offwhite transition hover:bg-ochre">
+                    Commission a Similar Brief →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         INTERIOR LIGHTBOX MODAL (Slide 2 Thumbnail — Still Photography)
+         ================================================================ -->
+    <div id="film-lightbox" class="fixed inset-0 z-[90] hidden items-center justify-center bg-ink/85 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Passive interior daylight showcase">
+        <div class="relative w-full max-w-4xl overflow-hidden rounded-[32px] bg-offwhite p-3 text-ink shadow-2xl">
+            <button
+                type="button"
+                id="lightbox-close"
+                class="absolute top-6 right-6 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-offwhite text-ink shadow-lg transition hover:bg-ochre hover:text-offwhite"
+                aria-label="Close interior lightbox"
+            >
+                ✕
+            </button>
+            <img
+                src="assets/images/thumb-bedroom.jpg"
+                alt="Minimal sunlit bedroom interior showcasing timber platform bed, natural linen, and soft daylight diffusion"
+                width="1024"
+                height="682"
+                class="aspect-[16/10] w-full rounded-[24px] object-cover"
+            >
+            <div class="px-4 py-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-ochre">Passive Envelope Study</p>
+                <p class="mt-1 text-sm text-ink/80">Deep cedar eaves block high summer sun while welcoming low winter daylight across lime plaster and natural timber.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
